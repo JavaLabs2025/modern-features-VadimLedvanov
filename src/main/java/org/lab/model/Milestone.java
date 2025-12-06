@@ -1,0 +1,39 @@
+package org.lab.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.lab.enums.MilestoneStatus;
+import org.lab.base.model.BaseEntity;
+
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
+
+@Getter
+@Setter
+@Entity
+@Table(name = "milestone")
+@AllArgsConstructor
+@NoArgsConstructor
+public class Milestone extends BaseEntity {
+    @Column(name = "name")
+    private String name;
+
+    @ManyToOne(optional = false)
+    private Project project;
+
+    @Column(name = "start_date")
+    private LocalDateTime startDate;
+
+    @Column(name = "end_date")
+    private LocalDateTime endDate;
+
+    @Enumerated(EnumType.STRING)
+    private MilestoneStatus status;
+
+    @OneToMany(mappedBy = "milestone")
+    private Set<Ticket> tickets = new HashSet<>();
+}
