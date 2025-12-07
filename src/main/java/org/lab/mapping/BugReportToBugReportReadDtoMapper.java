@@ -1,20 +1,26 @@
 package org.lab.mapping;
 
 import org.lab.dto.BugReportReadDto;
+import org.lab.dto.CodeNameDto;
 import org.lab.model.BugReport;
+import org.lab.model.Project;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.Mappings;
+import org.mapstruct.Named;
+
+import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface BugReportToBugReportReadDtoMapper {
-    @Mappings(
-        {
-            @Mapping(target = "createdBy", expression = "java(source.getCreatedBy().getUsername())"),
-            @Mapping(target = "assignedTo", expression = "java(source.getAssignedTo() != null ? source.getAssignedTo().getUsername() : null)"),
-            @Mapping(target = "projectId", expression = "java(source.getProject().getId())")
-        }
-    )
+    @Mapping(target = "project", source = "project", qualifiedByName = "mapProject")
     BugReportReadDto map(BugReport source);
+
+    @Mapping(target = "project", source = "project", qualifiedByName = "mapProject")
+    List<BugReportReadDto> mapList(List<BugReport> sourceList);
+
+    @Named("mapProject")
+    default CodeNameDto mapProject(Project project) {
+        return new CodeNameDto(project.getId(), project.getName());
+    }
 }
 

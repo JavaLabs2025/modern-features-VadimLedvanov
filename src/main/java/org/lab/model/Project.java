@@ -20,12 +20,6 @@ public class Project extends BaseEntity {
     @Column(name = "name", nullable = false, unique = true)
     private String name;
 
-    @ManyToOne
-    private LabUser manager;
-
-    @ManyToOne
-    private LabUser teamLead;
-
     @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<ProjectMember> members = new HashSet<>();
 }

@@ -1,6 +1,6 @@
 package org.lab.enums;
 
-public enum SystemRole {
+public enum ProjectRole {
     MANAGER,
     TEAM_LEAD,
     DEVELOPER,

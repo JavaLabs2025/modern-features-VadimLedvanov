@@ -28,7 +28,7 @@ public class BugReport extends BaseEntity {
     private LabUser createdBy;
 
     @ManyToOne
-    private LabUser assignedTo;
+    private LabUser assignee;
 
     @Enumerated(EnumType.STRING)
     private BugStatus status = BugStatus.NEW;

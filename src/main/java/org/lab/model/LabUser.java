@@ -15,4 +15,6 @@ import org.lab.base.model.BaseEntity;
 public class LabUser extends BaseEntity {
     @Column(name = "username", nullable = false, unique = true)
     private String username;
+    @Column(name = "password_hash", nullable = false, unique = true)
+    private String passwordHash;
 }

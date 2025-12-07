@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.lab.enums.SystemRole;
+import org.lab.enums.ProjectRole;
 import org.lab.base.model.BaseEntity;
 
 @Getter
@@ -22,5 +22,5 @@ public class ProjectMember extends BaseEntity {
     private Project project;
 
     @Enumerated(EnumType.STRING)
-    private SystemRole role;
+    private ProjectRole role;
 }

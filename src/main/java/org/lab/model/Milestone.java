@@ -8,7 +8,7 @@ import lombok.Setter;
 import org.lab.enums.MilestoneStatus;
 import org.lab.base.model.BaseEntity;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -26,13 +26,13 @@ public class Milestone extends BaseEntity {
     private Project project;
 
     @Column(name = "start_date")
-    private LocalDateTime startDate;
+    private LocalDate startDate;
 
     @Column(name = "end_date")
-    private LocalDateTime endDate;
+    private LocalDate endDate;
 
     @Enumerated(EnumType.STRING)
-    private MilestoneStatus status;
+    private MilestoneStatus status = MilestoneStatus.OPEN;
 
     @OneToMany(mappedBy = "milestone")
     private Set<Ticket> tickets = new HashSet<>();
